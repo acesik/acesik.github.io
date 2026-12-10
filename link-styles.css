@@ -1,0 +1,190 @@
+.link-showcase { background: #f7f8fb; }
+
+.showcase-header {
+  min-height: 4.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .4rem 1rem;
+  padding-block: .7rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.showcase-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+  font-size: .94rem;
+}
+
+.showcase-main { padding-block: clamp(2rem, 4vw, 3.7rem) 4rem; }
+.showcase-main h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3.3rem);
+  line-height: 1.12;
+  letter-spacing: -.042em;
+}
+.showcase-intro { margin-top: .6rem; color: var(--muted); }
+
+.showcase-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: .55rem 1rem;
+  padding-block: .65rem;
+  margin-top: .8rem;
+  background: #f7f8fb;
+}
+
+.preview-state { min-width: 0; margin: 0; border: 0; padding: 0; }
+.preview-state legend {
+  margin-bottom: .28rem;
+  padding: 0;
+  color: var(--navy);
+  font-size: .89rem;
+  font-weight: 700;
+}
+.state-options, .choice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .28rem .4rem;
+}
+.state-options label { position: relative; }
+.state-options input, .showcase-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.state-options span, .choice-actions button {
+  display: inline-block;
+  padding: .32rem .62rem;
+  border: 1px solid var(--rule);
+  border-radius: .3rem;
+  background: #fff;
+  color: var(--navy);
+  font: .9rem/1.4 var(--sans);
+  cursor: pointer;
+}
+.state-options input:checked + span {
+  border-color: var(--link);
+  background: var(--portrait-light);
+}
+.state-options input:focus-visible + span, .choice-actions button:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+}
+.choice-actions { gap: .35rem .65rem; }
+.choice-actions output { color: var(--muted); font-size: .9rem; }
+.choice-actions button { font-weight: 700; }
+.choice-actions button:hover { background: var(--portrait-light); }
+
+.link-style-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .85rem;
+  margin-top: .2rem;
+}
+
+.link-variant {
+  --sample-color: var(--link);
+  --sample-weight: 400;
+  --sample-line: underline;
+  --sample-underline: currentColor;
+  --sample-offset: .22em;
+  --sample-decoration-style: solid;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-width: 0;
+  border: 1px solid var(--rule);
+  border-radius: .42rem;
+  background: var(--paper);
+}
+
+.link-variant:has(input:checked) {
+  border-color: var(--link);
+  box-shadow: inset 0 0 0 1px var(--link);
+}
+
+.variant-header { padding: .72rem .95rem .63rem; border-bottom: 1px solid var(--rule); }
+.variant-header h2 { font-size: 1rem; line-height: 1.3; }
+.variant-header label { display: inline-flex; gap: .45rem; align-items: baseline; cursor: pointer; }
+.variant-header input { margin: 0; accent-color: var(--navy); }
+.variant-header p { color: var(--muted); font-size: .89rem; line-height: 1.4; margin-top: .22rem; }
+
+.sample-publication { padding: .85rem .95rem 1rem; }
+.sample-publication h3 { font: 700 1.08rem/1.35 var(--sans); text-wrap: pretty; }
+.sample-publication .metadata, .sample-publication .citation-links { margin-top: .38rem; }
+.sample-publication .citation-links { column-gap: .8rem; }
+.sample-publication a {
+  color: var(--sample-color);
+  font-weight: var(--sample-weight);
+  text-decoration-line: var(--sample-line);
+  text-decoration-color: var(--sample-underline);
+  text-decoration-style: var(--sample-decoration-style);
+  text-underline-offset: var(--sample-offset);
+}
+.sample-publication .arxiv-link { white-space: nowrap; }
+
+[data-style="soft"] { --sample-color: var(--muted); --sample-underline: rgb(75 92 114 / 46%); }
+[data-style="dotted"] { --sample-decoration-style: dotted; --sample-underline: rgb(36 78 120 / 66%); }
+[data-style="low"] { --sample-color: var(--navy); --sample-offset: .34em; --sample-underline: rgb(20 43 80 / 46%); }
+[data-style="navy"], [data-style="bold"], [data-style="highlight"] { --sample-color: var(--navy); --sample-line: none; }
+[data-style="teal"] { --sample-color: #1d5e60; --sample-line: none; }
+[data-style="bold"] { --sample-weight: 700; }
+[data-style="highlight"] .sample-publication a {
+  background: #e0e9f5;
+  border-radius: .12em;
+  box-shadow: .14em 0 #e0e9f5, -.14em 0 #e0e9f5;
+  box-decoration-break: clone;
+}
+[data-style="quiet-authors"] { --sample-underline: rgb(36 78 120 / 45%); }
+[data-style="quiet-authors"] .author-link { --sample-color: var(--muted); --sample-line: none; }
+[data-style="bold-authors"], [data-style="bold-arxiv"], [data-style="arxiv-label"] {
+  --sample-color: var(--muted);
+  --sample-line: none;
+}
+[data-style="bold-authors"] .author-link, [data-style="bold-arxiv"] .arxiv-link {
+  --sample-color: var(--navy);
+  --sample-weight: 700;
+}
+[data-style="bold-arxiv"] .journal-link { --sample-color: var(--link); }
+[data-style="arxiv-label"] .arxiv-link {
+  --sample-color: var(--navy);
+  padding: .08rem .36rem;
+  border-radius: .24rem;
+  background: #dce8f6;
+}
+
+.sample-publication a:is(:hover, :focus-visible),
+.link-style-grid:is([data-state="hover"], [data-state="focus"]) .sample-publication a {
+  color: var(--navy);
+  text-decoration-line: underline;
+  text-decoration-color: currentColor;
+  text-decoration-style: solid;
+  text-decoration-thickness: 1px;
+}
+[data-style="current"] .sample-publication a:hover,
+.link-style-grid[data-state="hover"] [data-style="current"] .sample-publication a {
+  text-decoration-thickness: 2px;
+}
+.sample-publication a:focus-visible,
+.link-style-grid[data-state="focus"] .sample-publication a {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+  border-radius: .15rem;
+}
+
+@media (max-width: 1050px) {
+  .link-style-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 650px) {
+  .link-style-grid { grid-template-columns: 1fr; }
+}

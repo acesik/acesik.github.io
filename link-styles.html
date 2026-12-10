@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Publication link styles | Antonín Češík</title>
+  <link rel="icon" href="favicon.png?v=ac" type="image/png" sizes="64x64">
+  <link rel="stylesheet" href="themes.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="link-styles.css">
+  <script src="link-styles.js" defer></script>
+</head>
+<body class="link-showcase">
+  <header class="wrap showcase-header">
+    <a class="wordmark" href="./">Antonín Češík</a>
+    <div class="showcase-nav">
+      <a href="./">Homepage</a>
+      <a href="design.html">Fonts and palettes</a>
+    </div>
+  </header>
+
+  <main class="wrap showcase-main">
+    <h1>Publication link styles</h1>
+    <p class="showcase-intro">Compare twelve treatments using the same paper in DM Sans and Ink Navy.</p>
+
+    <form id="link-style-form">
+      <div class="showcase-toolbar">
+        <fieldset class="preview-state">
+          <legend>Preview state</legend>
+          <div class="state-options">
+            <label><input type="radio" name="state" value="rest" checked><span>Resting</span></label>
+            <label><input type="radio" name="state" value="hover"><span>Hover</span></label>
+            <label><input type="radio" name="state" value="focus"><span>Keyboard focus</span></label>
+          </div>
+        </fieldset>
+        <div class="choice-actions">
+          <output id="selected-style">Solid underline</output>
+          <button type="button" id="copy-style">Copy choice</button>
+          <span class="showcase-sr-only" id="copy-status" role="status"></span>
+        </div>
+      </div>
+
+      <div class="link-style-grid" id="link-style-grid" data-state="rest" role="group" aria-label="Link style choices">
+        <article class="link-variant" data-style="current" aria-labelledby="style-current">
+          <header class="variant-header">
+            <h2 id="style-current"><label><input type="radio" name="style" value="current" checked> <span>Solid underline</span></label></h2>
+            <p>Blue links with a solid underline.</p>
+          </header>
+        </article>
+
+        <article class="link-variant" data-style="soft" aria-labelledby="style-soft">
+          <header class="variant-header">
+            <h2 id="style-soft"><label><input type="radio" name="style" value="soft"> <span>Soft underline</span></label></h2>
+            <p>Slate links with a lighter, thinner line.</p>
+          </header>
+        </article>
+
+        <article class="link-variant" data-style="dotted" aria-labelledby="style-dotted">
+          <header class="variant-header">
+            <h2 id="style-dotted"><label><input type="radio" name="style" value="dotted"> <span>Dotted underline</span></label></h2>
+            <p>Blue links with a fine dotted line.</p>
+          </header>
+        </article>
+
+        <article class="link-variant" data-style="low" aria-labelledby="style-low">
+          <header class="variant-header">
+            <h2 id="style-low"><label><input type="radio" name="style" value="low"> <span>Low underline</span></label></h2>
+            <p>A faint line with more space below the text.</p>
+          </header>
+        </article>
+
+        <article class="link-variant" data-style="navy" aria-labelledby="style-navy">
+          <header class="variant-header">
+            <h2 id="style-navy"><label><input type="radio" name="style" value="navy"> <span>Navy text</span></label></h2>
+            <p>Regular-weight navy links, underlined on hover.</p>
+          </header>
+        </article>
+
+        <article class="link-variant" data-style="teal" aria-labelledby="style-teal">
+          <header class="variant-header">
+            <h2 id="style-teal"><label><input type="radio" name="style" value="teal"> <span>Teal text</span></label></h2>
+            <p>Deep teal links, underlined on hover.</p>
+          </header>
+        </article>
+
+        <article class="link-variant" data-style="bold" aria-labelledby="style-bold">
+          <header class="variant-header">
+            <h2 id="style-bold"><label><input type="radio" name="style" value="bold"> <span>Bold navy</span></label></h2>
+            <p>Heavier navy text with a clean baseline.</p>
+          </header>
+        </article>
+
+        <article class="link-variant" data-style="highlight" aria-labelledby="style-highlight">
+          <header class="variant-header">
+            <h2 id="style-highlight"><label><input type="radio" name="style" value="highlight"> <span>Pale highlight</span></label></h2>
+            <p>Soft blue behind each link.</p>
+          </header>
+        </article>
+
+        <article class="link-variant" data-style="quiet-authors" aria-labelledby="style-quiet-authors">
+          <header class="variant-header">
+            <h2 id="style-quiet-authors"><label><input type="radio" name="style" value="quiet-authors"> <span>Quiet authors</span></label></h2>
+            <p>Slate names with soft underlines on the references.</p>
+          </header>
+        </article>
+
+        <article class="link-variant" data-style="bold-authors" aria-labelledby="style-bold-authors">
+          <header class="variant-header">
+            <h2 id="style-bold-authors"><label><input type="radio" name="style" value="bold-authors"> <span>Bold authors</span></label></h2>
+            <p>Heavier names and regular-weight references.</p>
+          </header>
+        </article>
+
+        <article class="link-variant" data-style="bold-arxiv" aria-labelledby="style-bold-arxiv">
+          <header class="variant-header">
+            <h2 id="style-bold-arxiv"><label><input type="radio" name="style" value="bold-arxiv"> <span>Bold arXiv</span></label></h2>
+            <p>Slate names, a blue journal link, and bold arXiv.</p>
+          </header>
+        </article>
+
+        <article class="link-variant" data-style="arxiv-label" aria-labelledby="style-arxiv-label">
+          <header class="variant-header">
+            <h2 id="style-arxiv-label"><label><input type="radio" name="style" value="arxiv-label"> <span>arXiv label</span></label></h2>
+            <p>A small blue label for arXiv beside quiet text links.</p>
+          </header>
+        </article>
+      </div>
+    </form>
+  </main>
+
+  <template id="publication-sample">
+    <div class="sample-publication">
+      <h3>Inertial (self-)collisions of viscoelastic solids with Lipschitz boundaries</h3>
+      <p class="metadata">With <a class="author-link" href="https://fermat.math.luc.edu/~ggravina/">Giovanni Gravina</a> and <a class="author-link" href="https://www.karlin.mff.cuni.cz/~kampschulte/">Malte Kampschulte</a></p>
+      <ul class="citation-links" aria-label="Article links">
+        <li><a class="journal-link" href="https://doi.org/10.1515/acv-2024-0006"><cite>Advances in Calculus of Variations</cite> 18(2), 439–466</a></li>
+        <li><a class="arxiv-link" href="https://arxiv.org/abs/2312.00431">arXiv:2312.00431</a></li>
+      </ul>
+    </div>
+  </template>
+</body>
+</html>
